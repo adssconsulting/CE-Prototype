@@ -309,6 +309,45 @@
     .landing-tiles { flex-direction: column; align-items: center; }
     .content { padding: 14px; }
   }
+
+  /* ── SCREEN BANNERS ── */
+  .screen-banner {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2a5298 100%);
+    border-radius: 8px; padding: 14px 18px; margin-bottom: 20px;
+    border-left: 5px solid #4db6e4;
+  }
+  .screen-banner-title {
+    font-size: 13px; font-weight: 700; color: #4db6e4;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;
+  }
+  .screen-banner-what { font-size: 14px; color: #fff; font-weight: 600; margin-bottom: 3px; }
+  .screen-banner-why { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+  /* ── TOOLTIPS ── */
+  .tip { position: relative; display: inline-block; cursor: help; }
+  .tip::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+    background: #1a2332; color: #fff; font-size: 11px; line-height: 1.5;
+    padding: 7px 10px; border-radius: 5px; white-space: nowrap;
+    max-width: 260px; white-space: normal; width: max-content; max-width: 240px;
+    opacity: 0; pointer-events: none; z-index: 999;
+    transition: opacity 0.2s; text-align: left; font-weight: 400;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .tip::before {
+    content: ''; position: absolute; bottom: 115%; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: #1a2332;
+    opacity: 0; pointer-events: none; z-index: 999; transition: opacity 0.2s;
+  }
+  .tip:hover::after, .tip:hover::before { opacity: 1; }
+  .tip-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px; background: #4db6e4; color: #fff;
+    border-radius: 50%; font-size: 9px; font-weight: 700; margin-left: 4px;
+    vertical-align: middle; line-height: 1;
+  }
+
 </style>
 </head>
 <body>
@@ -417,6 +456,11 @@
 
       <!-- INITIAL LOAD -->
       <div class="screen" id="screen-initialload">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Initial Load — One-Time Setup</div>
+        <div class="screen-banner-what">What it does: Seeds your database with property data and agent contact information before daily operations begin.</div>
+        <div class="screen-banner-why">How it helps your franchise: Franchisees run this once when they first get the platform. It connects PropStream, loads SC property data, and matches agents to their master contact list — everything needed to start sending emails and making calls.</div>
+      </div>
         <div class="page-header">
           <h1>Initial Load</h1>
           <p>One-time setup to seed your database before daily scraping begins.</p>
@@ -449,6 +493,11 @@
 
       <!-- PROPERTY DATA -->
       <div class="screen" id="screen-propertydata">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Property Data — Import SC Listings</div>
+        <div class="screen-banner-what">What it does: Pulls active Under Contract listings from PropStream into the local database.</div>
+        <div class="screen-banner-why">How it helps your franchise: Every SC property that goes under contract is a potential commission advance opportunity. This screen imports those listings county by county so the system always has fresh leads to work with.</div>
+      </div>
         <div class="breadcrumb" onclick="showScreen('initialload')">← Back to Initial Load</div>
         <div class="page-header">
           <h1>Property Import</h1>
@@ -498,6 +547,11 @@
 
       <!-- AGENT MATCHING -->
       <div class="screen" id="screen-agentmatching">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Agent Matching — Find Email Addresses</div>
+        <div class="screen-banner-what">What it does: Matches listing agents from PropStream against the master agent list to find their contact emails.</div>
+        <div class="screen-banner-why">How it helps your franchise: Without email addresses, you can't reach agents. This screen uses fuzzy name matching to connect raw PropStream agent names to verified emails — turning raw listing data into contactable leads.</div>
+      </div>
         <div class="breadcrumb" onclick="showScreen('initialload')">← Back to Initial Load</div>
         <div class="page-header">
           <h1>Agent Matching</h1>
@@ -530,6 +584,11 @@
 
       <!-- REVIEW MATCHES -->
       <div class="screen" id="screen-reviewmatches">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Review Matches — Verify Agent Identity</div>
+        <div class="screen-banner-what">What it does: Human review of fuzzy-matched agents to confirm or reject each match before emails are sent.</div>
+        <div class="screen-banner-why">How it helps your franchise: Fuzzy matching is powerful but not perfect. This screen lets the franchisee quickly confirm "yes, Kimberly ONeal = Kimberly O'Neal" before any email goes out — protecting sender reputation and avoiding wrong contacts.</div>
+      </div>
         <div class="breadcrumb" onclick="showScreen('initialload')">← Back to Initial Load</div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
           <div class="page-header" style="margin:0;">
@@ -571,7 +630,7 @@
               <div class="match-email">dawndiver@comporium.net</div>
             </div>
             <div style="display:flex;gap:8px;margin-left:auto;">
-              <button class="btn btn-green btn-sm">✓ Same</button>
+              <button class="btn btn-green btn-sm" class="tip" data-tip="Confirms these two names are the same person — email address from the master list will be used for outreach">✓ Same</button>
               <button class="btn btn-sm" style="color:#dc2626;border:1px solid #dc2626;background:#fff;">Are Different</button>
             </div>
           </div>
@@ -620,6 +679,11 @@
 
       <!-- AGENT MATCHING FOR CALLING -->
       <div class="screen" id="screen-agentmatchingcal">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Agent Matching for Calling — Load Previous Clients</div>
+        <div class="screen-banner-what">What it does: Imports a list of agents who have previously used Commission Express and matches them for cold calling.</div>
+        <div class="screen-banner-why">How it helps your franchise: Previous CE clients are the warmest possible prospects — they already know the product. This screen loads that list and matches each name to the master agent database so they can be called directly.</div>
+      </div>
         <div class="page-header"><h1>Agent Matching for Calling</h1><p>Import Previous Clients Excel and match against master list.</p></div>
         <div class="alert alert-blue">Import your PreviousClients-SC.xlsx file to begin matching agents for the Call Tracker.</div>
         <div class="section-card">
@@ -635,6 +699,11 @@
 
       <!-- REVIEW COLD CALL -->
       <div class="screen" id="screen-reviewcoldcall">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Review Cold Call Matches — Approve Call List</div>
+        <div class="screen-banner-what">What it does: Review matched previous clients and approve or reject each one before they appear in the Call Tracker.</div>
+        <div class="screen-banner-why">How it helps your franchise: One approval step ensures only verified, correctly matched agents end up in the call queue. Rejected agents are parked — not deleted — so they can be re-added if they reach out later.</div>
+      </div>
         <div class="breadcrumb" onclick="showScreen('agentmatchingcal')">← Back to Agent Matching for Calling</div>
         <div class="page-header">
           <h1>Review Cold Call Matches</h1>
@@ -668,13 +737,18 @@
 
       <!-- EMAIL QUEUE -->
       <div class="screen" id="screen-emailqueue">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Email Queue — Send Commission Advance Outreach</div>
+        <div class="screen-banner-what">What it does: Selects agents with active listings, assigns email templates, and sends batched outreach campaigns.</div>
+        <div class="screen-banner-why">How it helps your franchise: This is the core revenue engine. Agents with listings under contract are most likely to need a commission advance. The queue groups them by listing count, assigns the right follow-up template automatically, and sends in controlled batches to protect deliverability.</div>
+      </div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
           <div>
             <h1 style="font-size:22px;font-weight:700;">Email Queue</h1>
             <p style="font-size:12px;color:#888;">Select AUC bucket → days to close → review agents → test first → send</p>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:13px;font-weight:700;color:#1e3a5f;">106 ready</div>
+            <div style="font-size:13px;font-weight:700;color:#1e3a5f;" class="tip" data-tip="Agents in your database who have active listings and haven't yet been contacted this cycle">106 ready</div>
             <div style="font-size:12px;color:#888;">48 sent total</div>
           </div>
         </div>
@@ -683,7 +757,7 @@
           <button class="filter-btn">City ▼</button>
           <button class="filter-btn">Brokerage ▼</button>
           <span style="font-size:12px;color:#888;">Status:</span>
-          <button class="filter-btn active">AUC</button>
+          <button class="filter-btn active tip" data-tip="Active Under Contract — agents with listings currently in escrow are most likely to need a commission advance right now">AUC</button>
           <button class="filter-btn">Pending</button>
           <button class="filter-btn">Active</button>
           <button class="filter-btn">Sold</button>
@@ -736,7 +810,7 @@
                 <span style="font-size:14px;">🔒</span>
                 <span class="test-burst-label">Test burst first — required</span>
                 <input class="batch-input" placeholder="" style="width:200px;">
-                <button class="btn btn-sm" style="background:#d97706;color:#fff;border:none;">Send test email</button>
+                <button class="btn btn-sm" style="background:#d97706;color:#fff;border:none;" class="tip" data-tip="Always send a test first — this unlocks the Start Batch button and verifies your email lands correctly before mass send">Send test email</button>
                 <span style="font-size:12px;color:#d97706;">Send a test to unlock Start Batch</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -750,6 +824,11 @@
 
       <!-- CALL TRACKER -->
       <div class="screen" id="screen-calltracker">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Call Tracker — Cold Call Previous CE Clients</div>
+        <div class="screen-banner-what">What it does: Works through approved previous clients with built-in scripts, outcome logging, and follow-up scheduling.</div>
+        <div class="screen-banner-why">How it helps your franchise: Previous clients already trust the CE brand — they just need to know SC is now local. This screen puts every agent in a priority-sorted call list, provides the right conversation script, and logs every outcome so nothing falls through the cracks.</div>
+      </div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
           <div><h1 style="font-size:22px;font-weight:700;">Call Tracker</h1><p style="font-size:12px;color:#888;">Call approved agents · log outcomes · schedule follow-ups</p></div>
           <button class="btn btn-outline btn-sm">⊞ Expand for calling</button>
@@ -772,7 +851,7 @@
                 <option>Sort: deals ↓</option></select>
               <div style="margin-left:auto;display:flex;gap:8px;">
                 <button class="btn btn-outline btn-sm">Discard</button>
-                <button class="btn btn-blue btn-sm">Submit Changes (1 edited)</button>
+                <button class="btn btn-blue btn-sm" class="tip" data-tip="Saves all call outcomes and notes to the database in one batch — nothing is saved until you click this">Submit Changes (1 edited)</button>
               </div>
             </div>
             <div class="table-wrap">
@@ -816,7 +895,7 @@
           </div>
           <div class="ct-right">
             <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#888;margin-bottom:10px;">Bridge flavors — pick one per call</div>
-            <div class="flavor-card">
+            <div class="flavor-card tip" data-tip="Pick ONE flavor per call — use whichever feels most natural for this agent's history with CE">
               <div class="flavor-title">Finally local</div>
               <div class="flavor-text">If you've used Commission Express before, you had to go through Florida or North Carolina — SC never had its own office. That just changed. I'm the new local owner and we're running launch promotions for SC agents.</div>
             </div>
@@ -842,6 +921,11 @@
 
       <!-- SENT HISTORY -->
       <div class="screen" id="screen-senthistory">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Sent History — Track All Email Activity</div>
+        <div class="screen-banner-what">What it does: Complete record of every email sent, grouped by agent with dates and template used.</div>
+        <div class="screen-banner-why">How it helps your franchise: Know exactly who was contacted, when, and with which message. Prevents duplicate outreach, helps diagnose delivery issues, and gives franchisees a clear picture of their outreach volume over time.</div>
+      </div>
         <div class="page-header"><h1>Sent History</h1><p>All outbound emails grouped by agent.</p></div>
         <div class="tabs">
           <div class="tab">Sent</div>
@@ -882,6 +966,11 @@
 
       <!-- DB QUERY -->
       <div class="screen" id="screen-dbquery">
+      <div class="screen-banner">
+        <div class="screen-banner-title">DB Query — Direct Database Access</div>
+        <div class="screen-banner-what">What it does: Run custom SQL queries against the live local database for reporting and troubleshooting.</div>
+        <div class="screen-banner-why">How it helps your franchise: For power users and support. Franchisees can pull any data slice they need — today's leads, unmatched agents, sent totals — without waiting for a report to be built. Quick filters cover the most common needs.</div>
+      </div>
         <div class="page-header"><h1>Database Query</h1><p>Run ad-hoc SQL against the live local database.</p></div>
         <div style="margin-bottom:12px;">
           <span class="quick-filter">All Leads Today</span>
@@ -918,6 +1007,11 @@
 
       <!-- ADMIN -->
       <div class="screen" id="screen-admin">
+      <div class="screen-banner">
+        <div class="screen-banner-title">Admin & Configuration — Platform Settings</div>
+        <div class="screen-banner-what">What it does: Central control panel for SMTP credentials, email templates, master agent list, and outreach settings.</div>
+        <div class="screen-banner-why">How it helps your franchise: Set it once, run it continuously. This screen configures everything the platform needs to operate — the sending email account, message templates for every contact stage, the master agent database, and unsubscribe monitoring.</div>
+      </div>
         <div class="page-header"><h1>Admin &amp; Configuration</h1><p>Manage credentials, templates, saved searches, and system settings.</p></div>
         <div class="admin-tabs">
           <div class="admin-tab active" onclick="switchAdminTab('smtp',this)">Email / SMTP</div>
@@ -991,7 +1085,7 @@ Aiken County — AUC</textarea>
             <h2 style="margin-bottom:14px;">Current Master List</h2>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
               <div style="color:#16a34a;font-weight:600;font-size:13px;">✓ Master list loaded</div>
-              <button class="btn btn-outline btn-sm">Replace File</button>
+              <button class="btn btn-outline btn-sm" class="tip" data-tip="Upload a new master agent list from your CE National portal. Previous load is archived, not deleted.">Replace File</button>
             </div>
             <div style="font-size:12px;color:#888;margin-bottom:14px;">Last loaded: 2026-04-11 13:56:21 · Batch ID: 20260411_135617 · Previous loads: 2</div>
             <div class="stat-grid" style="margin-bottom:20px;">
